@@ -1,9 +1,9 @@
 package util;
 
 import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode2026\src
@@ -22,6 +22,8 @@ public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode20
 		d6.close();
 	}
 	private BufferedWriter writer;
+	private Path selfPath;
+	private long initSize;
 	
 	public LogWriter(String folderPath) {
 		this(folderPath, -1);
@@ -43,10 +45,12 @@ public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode20
 			int idActual = (fileId >= 0) ? 
 					fileId : 
 					Files.list(Paths.get(trueFolderPath))
-							.map(flpth -> flpth.getFileName().toString())
-							.mapToInt(stpth -> Integer.parseInt(stpth.substring(3, 6)))
+							.map(flpth -> flpth.getFileName().toString()).filter(str -> !str.equals(".gitignore"))
+							.mapToInt(stpth -> Integer.parseInt(stpth.substring(stpth.length() - 5, stpth.length() - 2)))
 								.max().orElse(-1) + 1;
-			writer = new BufferedWriter(new FileWriter(String.format("%s\\log%03d.txt", trueFolderPath, idActual)));
+			selfPath = Paths.get(String.format("%s\\log%03d.txt", trueFolderPath, idActual));
+			writer = Files.newBufferedWriter(selfPath);
+			initSize = selfPath.toFile().getTotalSpace();
 		}
 		catch (Exception e) {
 			e.printStackTrace();
@@ -65,6 +69,7 @@ public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode20
 	public void close() {
 		try {
 			writer.close();
+			if (selfPath.toFile().getTotalSpace() == initSize) Files.delete(selfPath);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

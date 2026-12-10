@@ -17,6 +17,10 @@ public class DataReader {
 		this(Path.of(dataPath));
 	}
 	
+	public char[] getCharArr() {
+		
+	}
+	
 	public DataReader genIntsPerLine() {
 		lineInts = new int[lineData.length];
 		for (int i = 0; i < lineData.length; i++) {
