@@ -1,8 +1,11 @@
 package day2;
 
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
+import util.InvalidValueException;
+
 
 public enum ColourID {
 	r,
@@ -11,15 +14,15 @@ public enum ColourID {
 	g,
 	b,
 	v;
-	public static HashMap<ColourID, Integer> positionIdMap = new HashMap<ColourID, Integer>(Map.of(
-			r, Integer.valueOf(1),
-			o, Integer.valueOf(2),
-			y, Integer.valueOf(3),
-			g, Integer.valueOf(4),
-			b, Integer.valueOf(5),
-			v, Integer.valueOf(6)
+	public static final EnumMap<ColourID, Integer> positionIdMap = new EnumMap<ColourID, Integer>(Map.of(
+			r, 1,
+			o, 2,
+			y, 3,
+			g, 4,
+			b, 5,
+			v, 6
 			));
-	public static HashMap<Character, ColourID> LetterId = new HashMap<Character,ColourID>(Map.of(
+	private static final HashMap<Character, ColourID> LetterId = new HashMap<Character,ColourID>(Map.of(
 			'r', r, 
 			'o', o,
 			'y', y,
@@ -28,11 +31,28 @@ public enum ColourID {
 			'v', v
 			));
 	
+	public ColourID getIfAvailiable (char characterId) throws InvalidValueException {
+		if (!LetterId.containsKey(characterId)) {
+			throw new InvalidValueException(
+				"Expected: {%1$s} %n%3$3sRecieved: %2$s".formatted(
+						LetterId.keySet().stream().collect(
+								StringBuilder::new, 
+								(a, b) -> a.append(", ").append(b), 
+								(a, b) -> a.append(", ").append(b)),
+						Character.toString(characterId), 
+						"")
+				);
+		}
+		return LetterId.get(characterId);
+	}
+	
 	public int getCountToNext(ColourID nextId) {
-		int th = positionIdMap.get(this).intValue(), nxt = positionIdMap.get(nextId).intValue();
-		return (nxt-th) + ((th < nxt) ? 0 : 6);
+		// gets numerical positions in cycle
+		int thisPos = positionIdMap.get(this).intValue(), nextPos = positionIdMap.get(nextId).intValue();
+		// gets the difference between positions and add 6 to keep solution positive.
+		return (nextPos-thisPos) + ((thisPos < nextPos) ? 0 : 6);
 	}
 	public int getCountToNext(char charId) {
-		return getCountToNext(LetterId.get(Character.valueOf(charId)));
+		return getCountToNext(LetterId.get(charId));
 	}
 }
