@@ -8,7 +8,8 @@ import java.util.Arrays;
 
 
 public class DataReader {
-	public static final String SRC_PATH = "C:\\Users\\Rookitmin\\git\\AdeventOfCode2026\\AdventCode2026\\src\\";
+	public static final String SRC_PATH = "C:\\Users\\Rookitmin\\git\\AdeventOfCode2026\\AdventCode2026\\src\\",
+			NUM_PATH = "day%1d\\Data.txt";
 	private String[] lineData;
 	private int[] lineInts;
 	private char[][] lineChars;
@@ -26,7 +27,9 @@ public class DataReader {
 	public DataReader(Path path) throws FileNotFoundException, IOException {
 		this(path, false);
 	}
-	
+	public DataReader(int dayId) throws FileNotFoundException, IOException {
+		this(Path.of(SRC_PATH, NUM_PATH.formatted(((Math.abs(dayId) + 1) % 6) - 1)), false);
+	}
 	
 	public DataReader genChars() {
 		lineChars = new char[lineData.length][];
