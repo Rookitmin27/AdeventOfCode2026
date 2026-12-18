@@ -4,7 +4,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 
 
 public class DataReader {
@@ -12,7 +11,7 @@ public class DataReader {
 			NUM_PATH = "day%1d\\Data.txt";
 	private String[] lineData;
 	private int[] lineInts;
-	private char[][] lineChars;
+	private char[] Chars;
 	
 	public DataReader(Path dataFile, boolean includeSrcPath) throws IOException, FileNotFoundException {
 		Path truePath = (includeSrcPath) ? Path.of(SRC_PATH + dataFile.toString()) : dataFile;
@@ -32,26 +31,17 @@ public class DataReader {
 	}
 	
 	public DataReader genChars() {
-		lineChars = new char[lineData.length][];
-		for (int i = 0; i < lineData.length; i++) {
-			lineChars[i] = lineData[i].toCharArray();
+		String fullData = lineData[0];
+		for (int i = 1; i < lineData.length; i++) {
+			fullData = "%s%s".formatted(fullData, lineData[i]);
 		}
+		Chars = fullData.toCharArray();
 		return this;
 	}
 	//TODO check Looping for SubSolution
 	public char[] getCharArr() {
-		if (this.lineChars == null) throw new IllegalStateException();
-		Character[] BoxedOut =
-				Arrays.stream(lineChars).mapMulti((charArr, consume) -> {
-			for(char c :charArr) {
-				consume.accept(Character.valueOf(c));
-			}
-		}).toArray(Character[]::new);
-		char[] out = new char[BoxedOut.length]; 
-		for (int i = 0; i < BoxedOut.length; i++) {
-			out[i] = BoxedOut[i].charValue();
-		}
-		return out;
+		if (this.Chars == null) throw new IllegalStateException();
+		return Chars;
 	}
 	
 	public DataReader genIntsPerLine() {

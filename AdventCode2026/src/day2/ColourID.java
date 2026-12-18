@@ -22,7 +22,7 @@ public enum ColourID {
 			b, 5,
 			v, 6
 			));
-	private static final HashMap<Character, ColourID> LetterId = new HashMap<Character,ColourID>(Map.of(
+	public static final HashMap<Character, ColourID> LetterId = new HashMap<Character,ColourID>(Map.of(
 			'r', r, 
 			'o', o,
 			'y', y,
@@ -30,8 +30,8 @@ public enum ColourID {
 			'b', b,
 			'v', v
 			));
-	
-	public ColourID getIfAvailiable (char characterId) throws InvalidValueException {
+	public static final int MAX_DISTANCE_DIFFERENCE = ColourID.values().length;
+	public static ColourID getIfAvailiable (char characterId) throws InvalidValueException {
 		if (!LetterId.containsKey(characterId)) {
 			throw new InvalidValueException(
 				"Expected: {%1$s} %n%3$3sRecieved: %2$s".formatted(
