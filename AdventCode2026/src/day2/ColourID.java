@@ -1,10 +1,12 @@
 package day2;
 
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import util.InvalidValueException;
+import util.LogWriter;
 
 
 public enum ColourID {
@@ -53,6 +55,13 @@ public enum ColourID {
 		return (nextPos-thisPos) + ((thisPos < nextPos) ? 0 : 6);
 	}
 	public int getCountToNext(char charId) {
-		return getCountToNext(LetterId.get(charId));
+		ColourID testId;
+		try {
+			testId = getIfAvailiable(charId);
+			return getCountToNext(testId);
+		} catch (InvalidValueException e) {
+			LogWriter.d2.write("Program Failed%n%s", Arrays.toString(e.getStackTrace()));
+			return 0;
+		}
 	}
 }
