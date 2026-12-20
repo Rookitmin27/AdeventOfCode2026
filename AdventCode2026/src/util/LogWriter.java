@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 
 public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode2026\src
@@ -25,12 +26,19 @@ public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode20
 			d5 = new LogWriter("C:\\Users\\Rookitmin\\git\\AdeventOfCode2026\\AdventCode2026\\src\\day5\\logs", logCount[4]), 
 			d6 = new LogWriter("C:\\Users\\Rookitmin\\git\\AdeventOfCode2026\\AdventCode2026\\src\\day6\\logs", logCount[5]);
 	public static void closeAll() {
-		d1.close();
-		d2.close();
-		d3.close();
-		d4.close();
-		d5.close();
-		d6.close();
+		logCount[0] += (d1.close()) ? 1 : 0;
+		logCount[1] += (d2.close()) ? 1 : 0;
+		logCount[2] += (d3.close()) ? 1 : 0;
+		logCount[3] += (d4.close()) ? 1 : 0;
+		logCount[4] += (d5.close()) ? 1 : 0;
+		logCount[5] += (d6.close()) ? 1 : 0;
+		try {
+			Files.writeString(Path.of("C:\\Users\\Rookitmin\\git\\AdeventOfCode2026\\AdventCode2026\\src\\util\\LogUtil.txt"), 
+					"%03d%03d%03d%03d%03d%03d".formatted(logCount[0],logCount[1],logCount[2],logCount[3],logCount[4],logCount[5]),
+					StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 	private BufferedWriter writer;
 	private Path selfPath;
@@ -71,12 +79,14 @@ public class LogWriter {// C:\Users\Rookitmin\git\AdeventOfCode2026\AdventCode20
 		}
 	}
 	
-	public void close() {
+	public boolean close() {
 		try {
 			writer.close();
 			if (!written) Files.delete(selfPath);
+			return true;
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+		return false;
 	}
 }

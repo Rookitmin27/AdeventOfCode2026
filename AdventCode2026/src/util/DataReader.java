@@ -56,4 +56,8 @@ public class DataReader {
 		if (this.lineInts == null) throw new IllegalStateException();
 		return this.lineInts;
 	}
+	
+	public String[] getLines() {
+		return lineData;
+	}
 }
